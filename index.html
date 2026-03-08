@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarityAI - Healthcare Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <h1>ClarityAI</h1>
+                    <p>Healthcare Conversation Platform</p>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- User Type Selection -->
+            <div class="user-type-selector">
+                <label class="user-type-label">I am a:</label>
+                <div class="user-type-options">
+                    <label class="user-type-option">
+                        <input type="radio" name="userType" value="practitioner" checked>
+                        <span class="radio-label">
+                            <i class="fas fa-user-md"></i>
+                            Health Practitioner
+                        </span>
+                    </label>
+                    <label class="user-type-option">
+                        <input type="radio" name="userType" value="individual">
+                        <span class="radio-label">
+                            <i class="fas fa-user"></i>
+                            Individual
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="loginEmail" placeholder="doctor@hospital.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password <span class="required">*</span></label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                
+                <div class="auth-footer">
+                    <p>Demo: Use any email and password to access</p>
+                </div>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="signupName" placeholder="Dr. John Smith" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="signupEmail" placeholder="doctor@hospital.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password <span class="required">*</span></label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                
+                <!-- Practitioner Fields -->
+                <div class="practitioner-fields">
+                    <div class="form-group">
+                        <label for="signupRole">Role <span class="required">*</span></label>
+                        <select id="signupRole" required>
+                            <option value="">Select your role</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="therapist">Therapist</option>
+                            <option value="psychologist">Psychologist</option>
+                            <option value="counselor">Counselor</option>
+                            <option value="nurse">Nurse Practitioner</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="licenseNumber">License Number</label>
+                        <input type="text" id="licenseNumber" placeholder="Professional license number">
+                    </div>
+                </div>
+                
+                <!-- Individual Fields -->
+                <div class="individual-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="individualId">Individual ID (Optional)</label>
+                        <input type="text" id="individualId" placeholder="Personal identification number">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                
+                <div class="auth-footer">
+                    <p>By signing up, you agree to our Terms of Service and Privacy Policy</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>ClarityAI</h1>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <nav class="main-nav" id="practitionerNav">
+                    <button class="nav-tab active" data-tab="dashboard">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </button>
+                    <button class="nav-tab" data-tab="meetings">
+                        <i class="fas fa-calendar"></i>
+                        My Past Meetings
+                    </button>
+                    <button class="nav-tab" data-tab="notes">
+                        <i class="fas fa-notes-medical"></i>
+                        Notes
+                    </button>
+                    <button class="nav-tab" data-tab="action-items">
+                        <i class="fas fa-tasks"></i>
+                        Action Items
+                    </button>
+                </nav>
+                
+                <nav class="main-nav" id="individualNav" style="display: none;">
+                    <button class="nav-tab active" data-tab="clinical-measures">
+                        <i class="fas fa-notes-medical"></i>
+                        Clinical Measures
+                    </button>
+                    <button class="nav-tab" data-tab="medical-imaging">
+                        <i class="fas fa-x-ray"></i>
+                        Medical Imaging
+                    </button>
+                    <button class="nav-tab" data-tab="clinical-encounters">
+                        <i class="fas fa-user-md"></i>
+                        Clinical Encounters
+                    </button>
+                    <button class="nav-tab" data-tab="treatment-plans">
+                        <i class="fas fa-clipboard-list"></i>
+                        Treatment Plans
+                    </button>
+                    <button class="nav-tab" data-tab="clinical-trends">
+                        <i class="fas fa-chart-line"></i>
+                        Clinical Trends
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-menu">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">John Doe</span>
+                            <span class="user-role" id="userRole">Healthcare Provider</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user-circle"></i>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Practitioner Content -->
+            <div id="practitionerContent">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <div class="page-header">
+                        <h2>Welcome back, <span id="userGreeting">Dr. Smith</span></h2>
+                        <p>Here's what's happening with your practice today.</p>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>3</h3>
+                                <p>Meetings Today</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>2.5h</h3>
+                                <p>Total Duration</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>Pending Notes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>5</h3>
+                                <p>Action Items</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="newMeetingBtn">
+                                <i class="fas fa-plus"></i>
+                                New Meeting
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-upload"></i>
+                                Upload Recording
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-file-export"></i>
+                                Generate Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Completed session with <strong>Patient A</strong></p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-sticky-note"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Added notes for <strong>Patient B</strong></p>
+                                    <span class="activity-time">4 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meetings Tab -->
+                <div id="meetings" class="tab-content">
+                    <div class="page-header">
+                        <h2>My Past Meetings</h2>
+                        <p>Review your conversation history and recordings.</p>
+                    </div>
+                    
+                    <!-- Search and Filter -->
+                    <div class="search-filter">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search meetings...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">This Week</button>
+                            <button class="filter-btn">This Month</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Meetings List -->
+                    <div class="meetings-list">
+                        <!-- Meetings will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Notes Tab -->
+                <div id="notes" class="tab-content">
+                    <div class="page-header">
+                        <h2>Notes from Last Meetings</h2>
+                        <p>Your clinical notes and observations.</p>
+                    </div>
+                    
+                    <!-- Notes Grid -->
+                    <div class="notes-grid">
+                        <!-- Notes will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Action Items Tab -->
+                <div id="action-items" class="tab-content">
+                    <div class="page-header">
+                        <h2>Action Items</h2>
+                        <p>Tasks and follow-ups for your patients.</p>
+                    </div>
+                    
+                    <!-- Action Items List -->
+                    <div class="action-list">
+                        <!-- Action items will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Individual Content -->
+            <div id="individualContent" style="display: none;">
+                <!-- Clinical Measures Tab -->
+                <div id="clinical-measures" class="tab-content active">
+                    <div class="page-header">
+                        <h2>My Clinical Measures</h2>
+                        <p>Evidence-based health metrics and laboratory values.</p>
+                    </div>
+                    
+                    <!-- Vital Signs -->
+                    <div class="clinical-section">
+                        <h3>Vital Signs</h3>
+                        <div class="vitals-grid">
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <h4>Blood Pressure</h4>
+                                </div>
+                                <div class="metric-value">120/80 mmHg</div>
+                                <div class="metric-range normal">Normal (90-120/60-80)</div>
+                                <div class="metric-date">Last: March 8, 2024</div>
+                            </div>
+                            
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-heart"></i>
+                                    <h4>Heart Rate</h4>
+                                </div>
+                                <div class="metric-value">72 bpm</div>
+                                <div class="metric-range normal">Normal (60-100)</div>
+                                <div class="metric-date">Last: March 8, 2024</div>
+                            </div>
+                            
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-thermometer-half"></i>
+                                    <h4>Temperature</h4>
+                                </div>
+                                <div class="metric-value">98.6°F</div>
+                                <div class="metric-range normal">Normal (97.8-99.1°F)</div>
+                                <div class="metric-date">Last: March 8, 2024</div>
+                            </div>
+                            
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-lungs"></i>
+                                    <h4>Respiratory Rate</h4>
+                                </div>
+                                <div class="metric-value">16 breaths/min</div>
+                                <div class="metric-range normal">Normal (12-20)</div>
+                                <div class="metric-date">Last: March 8, 2024</div>
+                            </div>
+                            
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-tint"></i>
+                                    <h4>Oxygen Saturation</h4>
+                                </div>
+                                <div class="metric-value">98%</div>
+                                <div class="metric-range normal">Normal (95-100%)</div>
+                                <div class="metric-date">Last: March 8, 2024</div>
+                            </div>
+                            
+                            <div class="vital-metric">
+                                <div class="metric-header">
+                                    <i class="fas fa-weight"></i>
+                                    <h4>BMI</h4>
+                                </div>
+                                <div class="metric-value">24.2 kg/m²</div>
+                                <div class="metric-range normal">Normal (18.5-24.9)</div>
+                                <div class="metric-date">Last: March 1, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Laboratory Values -->
+                    <div class="clinical-section">
+                        <h3>Comprehensive Metabolic Panel</h3>
+                        <div class="lab-panel">
+                            <div class="lab-category">
+                                <h4>Glucose & Protein</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">Glucose</span>
+                                        <span class="value">92 mg/dL</span>
+                                        <span class="range normal">(70-99)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Albumin</span>
+                                        <span class="value">4.2 g/dL</span>
+                                        <span class="range normal">(3.5-5.0)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Total Protein</span>
+                                        <span class="value">7.1 g/dL</span>
+                                        <span class="range normal">(6.0-8.3)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>Electrolytes</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">Sodium</span>
+                                        <span class="value">140 mEq/L</span>
+                                        <span class="range normal">(135-145)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Potassium</span>
+                                        <span class="value">4.1 mEq/L</span>
+                                        <span class="range normal">(3.5-5.0)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Chloride</span>
+                                        <span class="value">102 mEq/L</span>
+                                        <span class="range normal">(98-107)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Bicarbonate</span>
+                                        <span class="value">24 mEq/L</span>
+                                        <span class="range normal">(22-28)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>Kidney Function</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">BUN</span>
+                                        <span class="value">15 mg/dL</span>
+                                        <span class="range normal">(7-20)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Creatinine</span>
+                                        <span class="value">0.9 mg/dL</span>
+                                        <span class="range normal">(0.6-1.1)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">eGFR</span>
+                                        <span class="value">>60 mL/min</span>
+                                        <span class="range normal">(>60)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>Liver Function</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">ALT</span>
+                                        <span class="value">22 U/L</span>
+                                        <span class="range normal">(7-55)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">AST</span>
+                                        <span class="value">23 U/L</span>
+                                        <span class="range normal">(8-48)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">ALP</span>
+                                        <span class="value">68 U/L</span>
+                                        <span class="range normal">(40-129)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Bilirubin</span>
+                                        <span class="value">0.6 mg/dL</span>
+                                        <span class="range normal">(0.3-1.2)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Complete Blood Count -->
+                    <div class="clinical-section">
+                        <h3>Complete Blood Count</h3>
+                        <div class="lab-panel">
+                            <div class="lab-category">
+                                <h4>Red Blood Cells</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">Hemoglobin</span>
+                                        <span class="value">14.5 g/dL</span>
+                                        <span class="range normal">(12.0-15.5)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Hematocrit</span>
+                                        <span class="value">42.5%</span>
+                                        <span class="range normal">(36.0-46.0)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">RBC Count</span>
+                                        <span class="value">4.8 M/μL</span>
+                                        <span class="range normal">(4.0-5.2)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>White Blood Cells</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">WBC Count</span>
+                                        <span class="value">6.8 K/μL</span>
+                                        <span class="range normal">(4.5-11.0)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Neutrophils</span>
+                                        <span class="value">58%</span>
+                                        <span class="range normal">(40-60)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Lymphocytes</span>
+                                        <span class="value">32%</span>
+                                        <span class="range normal">(20-40)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>Platelets</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">Platelet Count</span>
+                                        <span class="value">275 K/μL</span>
+                                        <span class="range normal">(150-450)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lipid Panel -->
+                    <div class="clinical-section">
+                        <h3>Lipid Panel</h3>
+                        <div class="lab-panel">
+                            <div class="lab-values">
+                                <div class="lab-value">
+                                    <span class="test-name">Total Cholesterol</span>
+                                    <span class="value">185 mg/dL</span>
+                                    <span class="range normal">(<200)</span>
+                                </div>
+                                <div class="lab-value">
+                                    <span class="test-name">LDL Cholesterol</span>
+                                    <span class="value">110 mg/dL</span>
+                                    <span class="range normal">(<100)</span>
+                                </div>
+                                <div class="lab-value">
+                                    <span class="test-name">HDL Cholesterol</span>
+                                    <span class="value">55 mg/dL</span>
+                                    <span class="range normal">(>40)</span>
+                                </div>
+                                <div class="lab-value">
+                                    <span class="test-name">Triglycerides</span>
+                                    <span class="value">95 mg/dL</span>
+                                    <span class="range normal">(<150)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Key Markers -->
+                    <div class="clinical-section">
+                        <h3>Additional Markers</h3>
+                        <div class="lab-panel">
+                            <div class="lab-category">
+                                <h4>Diabetes & Metabolic</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">Hemoglobin A1C</span>
+                                        <span class="value">5.4%</span>
+                                        <span class="range normal">(<5.7)</span>
+                                    </div>
+                                    <div class="lab-value">
+                                        <span class="test-name">Fasting Glucose</span>
+                                        <span class="value">88 mg/dL</span>
+                                        <span class="range normal">(<100)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lab-category">
+                                <h4>Thyroid Function</h4>
+                                <div class="lab-values">
+                                    <div class="lab-value">
+                                        <span class="test-name">TSH</span>
+                                        <span class="value">2.1 mIU/L</span>
+                                        <span class="range normal">(0.4-4.0)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medical Imaging Tab -->
+                <div id="medical-imaging" class="tab-content">
+                    <div class="page-header">
+                        <h2>Medical Imaging</h2>
+                        <p>Diagnostic imaging studies and reports.</p>
+                    </div>
+                    
+                    <!-- Imaging Categories -->
+                    <div class="imaging-categories">
+                        <div class="imaging-category">
+                            <div class="category-header">
+                                <i class="fas fa-x-ray"></i>
+                                <h3>X-Ray Studies</h3>
+                            </div>
+                            <div class="imaging-list">
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>Chest X-Ray</h4>
+                                        <p>March 1, 2024 - Dr. Smith</p>
+                                        <span class="finding normal">Normal Findings</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>Knee X-Ray</h4>
+                                        <p>February 15, 2024 - Dr. Johnson</p>
+                                        <span class="finding mild">Mild Degenerative Changes</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="imaging-category">
+                            <div class="category-header">
+                                <i class="fas fa-brain"></i>
+                                <h3>Advanced Imaging</h3>
+                            </div>
+                            <div class="imaging-list">
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>MRI Brain</h4>
+                                        <p>January 10, 2024 - Dr. Williams</p>
+                                        <span class="finding normal">No Acute Abnormalities</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>CT Abdomen/Pelvis</h4>
+                                        <p>December 5, 2023 - Dr. Brown</p>
+                                        <span class="finding normal">Unremarkable</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="imaging-category">
+                            <div class="category-header">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>Cardiac Studies</h3>
+                            </div>
+                            <div class="imaging-list">
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>Echocardiogram</h4>
+                                        <p>February 20, 2024 - Dr. Davis</p>
+                                        <span class="finding normal">Normal Cardiac Function</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                                <div class="imaging-item">
+                                    <div class="imaging-info">
+                                        <h4>Stress Test</h4>
+                                        <p>February 15, 2024 - Dr. Johnson</p>
+                                        <span class="finding normal">No Ischemia</span>
+                                    </div>
+                                    <button class="btn-text">View Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Clinical Encounters Tab -->
+                <div id="clinical-encounters" class="tab-content">
+                    <div class="page-header">
+                        <h2>Clinical Encounters</h2>
+                        <p>Medical visits, consultations, and procedures.</p>
+                    </div>
+                    
+                    <!-- Encounters Timeline -->
+                    <div class="encounters-timeline">
+                        <div class="encounter-item">
+                            <div class="encounter-date">
+                                <div class="date">March 8, 2024</div>
+                                <div class="time">10:30 AM</div>
+                                <div class="type">Primary Care</div>
+                            </div>
+                            <div class="encounter-content">
+                                <div class="provider-info">
+                                    <div class="provider-avatar">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <div class="provider-details">
+                                        <h4>Dr. John Smith, MD</h4>
+                                        <p>Internal Medicine</p>
+                                        <span class="credential">Stanford Medicine</span>
+                                    </div>
+                                </div>
+                                <div class="encounter-summary">
+                                    <h5>Clinical Assessment</h5>
+                                    <p><strong>Chief Complaint:</strong> Routine follow-up</p>
+                                    <p><strong>Vitals:</strong> BP 120/80, HR 72, RR 16, Temp 98.6°F, SpO2 98%</p>
+                                    <p><strong>Physical Exam:</strong> Normal cardiovascular, respiratory, abdominal, and neurological exams</p>
+                                </div>
+                                <div class="clinical-findings">
+                                    <h5>Clinical Findings</h5>
+                                    <p>Patient is hemodynamically stable. All systems within normal limits. No acute distress.</p>
+                                </div>
+                                <div class="assessment-plan">
+                                    <h5>Assessment & Plan</h5>
+                                    <p><strong>Assessment:</strong> Patient in good health, stable chronic conditions</p>
+                                    <p><strong>Plan:</strong> Continue current medications, return in 3 months for routine follow-up</p>
+                                </div>
+                                <div class="encounter-actions">
+                                    <button class="btn-text">View Full Note</button>
+                                    <button class="btn-text">Download Summary</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="encounter-item">
+                            <div class="encounter-date">
+                                <div class="date">February 15, 2024</div>
+                                <div class="time">2:00 PM</div>
+                                <div class="type">Cardiology</div>
+                            </div>
+                            <div class="encounter-content">
+                                <div class="provider-info">
+                                    <div class="provider-avatar">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <div class="provider-details">
+                                        <h4>Dr. Sarah Johnson, MD</h4>
+                                        <p>Cardiology</p>
+                                        <span class="credential">Mayo Clinic</span>
+                                    </div>
+                                </div>
+                                <div class="encounter-summary">
+                                    <h5>Clinical Assessment</h5>
+                                    <p><strong>Chief Complaint:</strong> Palpitations evaluation</p>
+                                    <p><strong>EKG Findings:</strong> Normal sinus rhythm, rate 72, no ST changes</p>
+                                    <p><strong>Echocardiogram:</strong> EF 60%, normal wall motion, no valvular disease</p>
+                                </div>
+                                <div class="clinical-findings">
+                                    <h5>Clinical Findings</h5>
+                                    <p>Normal cardiac structure and function. No evidence of arrhythmia during monitoring.</p>
+                                </div>
+                                <div class="assessment-plan">
+                                    <h5>Assessment & Plan</h5>
+                                    <p><strong>Assessment:</strong> Benign palpitations, likely stress-related</p>
+                                    <p><strong>Plan:</strong> Lifestyle modifications, stress reduction techniques, consider beta-blocker PRN</p>
+                                </div>
+                                <div class="encounter-actions">
+                                    <button class="btn-text">View Full Note</button>
+                                    <button class="btn-text">Download Summary</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Treatment Plans Tab -->
+                <div id="treatment-plans" class="tab-content">
+                    <div class="page-header">
+                        <h2>Treatment Plans</h2>
+                        <p>Evidence-based treatment protocols and medications.</p>
+                    </div>
+                    
+                    <!-- Active Treatments -->
+                    <div class="treatment-section">
+                        <h3>Active Treatment Plans</h3>
+                        <div class="treatment-list">
+                            <div class="treatment-item">
+                                <div class="treatment-header">
+                                    <h4>Hypertension Management</h4>
+                                    <span class="status active">Active</span>
+                                    <span class="provider">Dr. Smith</span>
+                                </div>
+                                <div class="treatment-details">
+                                    <p><strong>Protocol:</strong> ACC/AHA 2017 Hypertension Guidelines</p>
+                                    <p><strong>Target BP:</strong> <130/80 mmHg</p>
+                                    <p><strong>Current BP:</strong> 120/80 mmHg (Goal Met)</p>
+                                </div>
+                                <div class="medications">
+                                    <h5>Medications</h5>
+                                    <div class="medication-list">
+                                        <div class="medication">
+                                            <span class="med-name">Lisinopril 10mg</span>
+                                            <span class="med-dose">Daily</span>
+                                            <span class="med-status effective">Effective</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="monitoring">
+                                    <h5>Monitoring Requirements</h5>
+                                    <ul>
+                                        <li>Home BP monitoring: Daily</li>
+                                        <li>Labs: CMP, BUN/Creatinine every 6 months</li>
+                                        <li>Clinic follow-up: Every 3 months</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Preventive Care -->
+                    <div class="treatment-section">
+                        <h3>Preventive Care Protocols</h3>
+                        <div class="prevention-grid">
+                            <div class="prevention-item">
+                                <div class="prevention-header">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h4>Cardiovascular Prevention</h4>
+                                </div>
+                                <div class="prevention-details">
+                                    <p><strong>Guideline:</strong> ACC/AHA 2019 Primary Prevention</p>
+                                    <p><strong>Risk Score:</strong> ASCVD 5% (Low Risk)</p>
+                                    <p><strong>Lifestyle:</strong> Mediterranean diet, regular exercise</p>
+                                </div>
+                                <div class="screening-schedule">
+                                    <h5>Screening Schedule</h5>
+                                    <ul>
+                                        <li>Lipid panel: Every 4-6 years</li>
+                                        <li>Blood pressure: Every visit</li>
+                                        <li>Glucose: Every 3 years</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="prevention-item">
+                                <div class="prevention-header">
+                                    <i class="fas fa-syringe"></i>
+                                    <h4>Immunizations</h4>
+                                </div>
+                                <div class="prevention-details">
+                                    <p><strong>Guideline:</strong> CDC Adult Immunization Schedule</p>
+                                    <p><strong>Last Flu Shot:</strong> October 2023</p>
+                                    <p><strong>COVID-19 Vaccine:</strong> Up to date</p>
+                                </div>
+                                <div class="vaccine-schedule">
+                                    <h5>Due Immunizations</h5>
+                                    <ul>
+                                        <li>Influenza: Annually (October)</li>
+                                        <li>COVID-19: As per CDC guidelines</li>
+                                        <li>Tdap: Every 10 years</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Clinical Trends Tab -->
+                <div id="clinical-trends" class="tab-content">
+                    <div class="page-header">
+                        <h2>Clinical Trends</h2>
+                        <p>Longitudinal tracking of clinical parameters.</p>
+                    </div>
+                    
+                    <!-- Trend Analysis -->
+                    <div class="trends-section">
+                        <h3>Laboratory Value Trends</h3>
+                        <div class="trends-grid">
+                            <div class="trend-card">
+                                <h4>Renal Function Trend</h4>
+                                <div class="trend-chart">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Creatinine & eGFR over time</p>
+                                    </div>
+                                </div>
+                                <div class="trend-summary">
+                                    <p><strong>Status:</strong> Stable</p>
+                                    <p><strong>Trend:</strong> No significant change over 12 months</p>
+                                    <p><strong>Clinical Significance:</strong> Normal renal function maintained</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trend-card">
+                                <h4>Metabolic Panel Trend</h4>
+                                <div class="trend-chart">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Glucose & A1C over time</p>
+                                    </div>
+                                </div>
+                                <div class="trend-summary">
+                                    <p><strong>Status:</strong> Controlled</p>
+                                    <p><strong>Trend:</strong> A1C stable at 5.4%</p>
+                                    <p><strong>Clinical Significance:</strong> No evidence of pre-diabetes</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trend-card">
+                                <h4>Cardiovascular Risk Trend</h4>
+                                <div class="trend-chart">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Lipid panel over time</p>
+                                    </div>
+                                </div>
+                                <div class="trend-summary">
+                                    <p><strong>Status:</strong> Optimized</p>
+                                    <p><strong>Trend:</strong> LDL stable, HDL improved</p>
+                                    <p><strong>Clinical Significance:</strong> Low cardiovascular risk profile</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Clinical Milestones -->
+                    <div class="milestones-section">
+                        <h3>Clinical Milestones</h3>
+                        <div class="milestones-list">
+                            <div class="milestone-item achieved">
+                                <div class="milestone-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="milestone-content">
+                                    <h4>Blood Pressure Goal Achieved</h4>
+                                    <p>BP consistently <130/80 for 6 months</p>
+                                    <div class="milestone-date">March 1, 2024</div>
+                                    <div class="clinical-note">ACC/AHA 2017 guidelines met</div>
+                                </div>
+                            </div>
+                            
+                            <div class="milestone-item achieved">
+                                <div class="milestone-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="milestone-content">
+                                    <h4>Lipid Goals Achieved</h4>
+                                    <p>LDL <100 mg/dL maintained for 12 months</p>
+                                    <div class="milestone-date">February 15, 2024</div>
+                                    <div class="clinical-note">AHA/ACC 2018 guidelines met</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+                                <i class="fas fa-calendar"></i>
+                                <span>March 7, 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30 minutes</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-file-audio"></i>
+                                <span>Recording Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes" class="tab-content">
+                <div class="tab-header">
+                    <h2>Notes from Last Meetings</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Note
+                    </button>
+                </div>
+
+                <div class="notes-grid">
+                    <div class="note-card">
+                        <div class="note-header">
+                            <h3>Patient A - Initial Assessment</h3>
+                            <span class="note-date">March 8, 2024</span>
+                        </div>
+                        <div class="note-content">
+                            <p>Patient presents with anxiety symptoms. Reports difficulty sleeping, racing thoughts. Recommends CBT and possible medication evaluation...</p>
+                        </div>
+                        <div class="note-tags">
+                            <span class="tag">Anxiety</span>
+                            <span class="tag">Sleep Issues</span>
+                            <span class="tag">CBT</span>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-text">Edit</button>
+                            <button class="btn-text">Share</button>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        <div class="note-header">
+                            <h3>Patient B - Progress Review</h3>
+                            <span class="note-date">March 7, 2024</span>
+                        </div>
+                        <div class="note-content">
+                            <p>Patient showing significant improvement. Reports better mood stability. Continue current treatment plan. Follow-up in 2 weeks...</p>
+                        </div>
+                        <div class="note-tags">
+                            <span class="tag">Progress</span>
+                            <span class="tag">Mood</span>
+                            <span class="tag">Stable</span>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-text">Edit</button>
+                            <button class="btn-text">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Items Tab -->
+            <div id="action-items" class="tab-content">
+                <div class="tab-header">
+                    <h2>Action Items</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Action Item
+                    </button>
+                </div>
+
+                <div class="action-filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Pending</button>
+                    <button class="filter-btn">In Progress</button>
+                    <button class="filter-btn">Completed</button>
+                </div>
+
+                <div class="action-list">
+                    <div class="action-item">
+                        <div class="action-checkbox">
+                            <input type="checkbox" id="action1">
+                            <label for="action1"></label>
+                        </div>
+                        <div class="action-content">
+                            <h4>Review Patient A's medication response</h4>
+                            <p>Monitor side effects and efficacy of new prescription</p>
+                            <div class="action-meta">
+                                <span class="priority high">High Priority</span>
+                                <span class="due-date">Due: March 10, 2024</span>
+                                <span class="assigned">Assigned: Dr. Smith</span>
+                            </div>
+                        </div>
+                        <div class="action-status">
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                    </div>
+
+                    <div class="action-item">
+                        <div class="action-checkbox">
+                            <input type="checkbox" id="action2" checked>
+                            <label for="action2"></label>
+                        </div>
+                        <div class="action-content">
+                            <h4>Complete documentation for Patient B</h4>
+                            <p>Update treatment plan and progress notes</p>
+                            <div class="action-meta">
+                                <span class="priority medium">Medium Priority</span>
+                                <span class="due-date">Due: March 8, 2024</span>
+                                <span class="assigned">Assigned: Dr. Smith</span>
+                            </div>
+                        </div>
+                        <div class="action-status">
+                            <span class="status-badge completed">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="action-item">
+                        <div class="action-checkbox">
+                            <input type="checkbox" id="action3">
+                            <label for="action3"></label>
+                        </div>
+                        <div class="action-content">
+                            <h4>Schedule follow-up with Patient C</h4>
+                            <p>Arrange next appointment within 2 weeks</p>
+                            <div class="action-meta">
+                                <span class="priority low">Low Priority</span>
+                                <span class="due-date">Due: March 15, 2024</span>
+                                <span class="assigned">Assigned: Dr. Smith</span>
+                            </div>
+                        </div>
+                        <div class="action-status">
+                            <span class="status-badge in-progress">In Progress</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Meeting Modal -->
+    <div id="newMeetingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Meeting</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="meetingId">Meeting ID</label>
+                    <input type="text" id="meetingId" placeholder="MT-2024-003" required>
+                </div>
+                <div class="form-group">
+                    <label for="patientName">Patient Name</label>
+                    <input type="text" id="patientName" placeholder="Enter patient name" required>
+                </div>
+                <div class="form-group">
+                    <label for="meetingType">Meeting Type</label>
+                    <select id="meetingType">
+                        <option>Initial Consultation</option>
+                        <option>Follow-up Session</option>
+                        <option>Emergency Session</option>
+                        <option>Group Therapy</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelMeeting">Cancel</button>
+                <button class="btn btn-primary" id="startRecording">Start Recording</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
